@@ -2,7 +2,7 @@ import type { CvApplicationDraft, CvApplicationRecord, CvLocale } from "./types"
 
 /**
  * Architecture stub for future job-application email sending.
- * Uses the project's existing SMTP env pattern (see pages/api/contact.ts).
+ * Uses SMTP_* env vars (same pattern as lib/seo-checker alert mail).
  * Does NOT invent credentials — send is disabled until SMTP_PASS is set
  * and an authenticated admin API is implemented.
  */

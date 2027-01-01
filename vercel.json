@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/contact",
-      "destination": "/kapcsolat",
+      "destination": "/#kapcsolat",
       "permanent": true
     },
     {
       "source": "/about",
-      "destination": "/rolam",
+      "destination": "/#rolam",
       "permanent": true
     }
   ],

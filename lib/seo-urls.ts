@@ -1,21 +1,8 @@
-import { ARTICLES } from "./articles";
-import { SERVICE_PATHS, SITE_URL } from "./site";
+import { SITE_URL } from "./site";
 
-/** Public paths crawled by the SEO monitor (no admin / API / demos). */
+/** Public paths crawled by the SEO monitor (single-page koncepció). */
 export function getMonitoredPaths(): string[] {
-  const paths = new Set<string>([
-    "/",
-    ...SERVICE_PATHS,
-    "/kapcsolat",
-    "/rolam",
-    "/tudastar",
-  ]);
-
-  for (const article of ARTICLES) {
-    paths.add(`/tudastar/${article.slug}`);
-  }
-
-  return [...paths].sort((a, b) => a.localeCompare(b, "hu"));
+  return ["/"];
 }
 
 export function getMonitoredUrls(baseUrl = SITE_URL): string[] {

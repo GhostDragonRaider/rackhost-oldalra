@@ -40,9 +40,23 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    const toHash = (hash) => ({ permanent: true, destination: `/#${hash}` });
     return [
-      { source: "/contact", destination: "/kapcsolat", permanent: true },
-      { source: "/about", destination: "/rolam", permanent: true },
+      { source: "/contact", ...toHash("kapcsolat") },
+      { source: "/about", ...toHash("rolam") },
+      { source: "/kapcsolat", ...toHash("kapcsolat") },
+      { source: "/rolam", ...toHash("rolam") },
+      { source: "/arak", ...toHash("arak") },
+      { source: "/tudastar", ...toHash("tudastar") },
+      { source: "/tudastar/:slug", ...toHash("tudastar") },
+      { source: "/weboldal-keszites", ...toHash("szolgaltatasok") },
+      { source: "/webshop-keszites", ...toHash("szolgaltatasok") },
+      { source: "/egyedi-webfejlesztes", ...toHash("szolgaltatasok") },
+      { source: "/weboldal-karbantartas", ...toHash("szolgaltatasok") },
+      { source: "/seo-optimalizalas", ...toHash("szolgaltatasok") },
+      { source: "/auto-seo", ...toHash("szolgaltatasok") },
+      { source: "/weboldal-ellenorzo", ...toHash("szolgaltatasok") },
+      { source: "/weboldal-ellenorzo/:id", ...toHash("szolgaltatasok") },
     ];
   },
   // Demo SPA fallback + booking API proxy (dev). Production uses vercel.json rewrites.

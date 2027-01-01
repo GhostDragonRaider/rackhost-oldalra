@@ -1,26 +1,26 @@
 import Head from "next/head";
 import Link from "next/link";
 import type { NextPageContext } from "next";
-import { useLocale } from "../lib/i18n/LocaleContext";
 
 type Props = { statusCode?: number };
 
 function ErrorPage({ statusCode }: Props) {
-  const { t } = useLocale();
   const code = statusCode || 500;
   return (
     <>
       <Head>
-        <title>
-          {code} | AntiCode
-        </title>
+        <title>{code} | AntiCode</title>
         <meta name="robots" content="noindex" />
       </Head>
       <main className="site-error">
         <p className="site-error-code">{code}</p>
-        <h1>{t.errors.errorTitle}</h1>
-        <p>{t.errors.errorBody}</p>
-        <Link href="/">{t.serviceUi.home}</Link>
+        <h1>Valami hiba történt</h1>
+        <p>
+          {code >= 500
+            ? "Szerverhiba — próbáld újra később, vagy írj: info@anticode.hu"
+            : "A kért oldal nem érhető el."}
+        </p>
+        <Link href="/">Vissza a főoldalra</Link>
       </main>
     </>
   );

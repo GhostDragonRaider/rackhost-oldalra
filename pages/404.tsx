@@ -1,21 +1,18 @@
 import Head from "next/head";
-import Link from "next/link";
-import { useLocale } from "../lib/i18n/LocaleContext";
 
+/** Ismeretlen útvonalak — vissza a koncepció főoldalra. */
 export default function Custom404() {
-  const { t } = useLocale();
   return (
     <>
       <Head>
-        <title>{t.errors.notFoundTitle} | AntiCode</title>
+        <title>AntiCode</title>
+        <meta httpEquiv="refresh" content="0; url=/" />
         <meta name="robots" content="noindex" />
+        <link rel="canonical" href="https://anticode.hu/" />
       </Head>
-      <main className="site-error">
-        <p className="site-error-code">404</p>
-        <h1>{t.errors.notFoundTitle}</h1>
-        <p>{t.errors.notFoundBody}</p>
-        <Link href="/">{t.serviceUi.home}</Link>
-      </main>
+      <p style={{ padding: "2rem", fontFamily: "sans-serif" }}>
+        <a href="/">Tovább a főoldalra</a>
+      </p>
     </>
   );
 }
