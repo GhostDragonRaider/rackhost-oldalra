@@ -45,7 +45,7 @@ export default async function handler(
   const email = String(body.email || "").trim();
   const phone = String(body.phone || "").trim();
   const website = String(body.website || "").trim();
-  const budget = String(body.budget || "").trim();
+  const budgetRaw = String(body.budget || "").trim();
   const message = String(body.message || "").trim();
 
   if (service.length < 2 || service.length > 120) {
@@ -60,8 +60,29 @@ export default async function handler(
   if (message.length < 10 || message.length > 2000) {
     return bad(res, 400, "Írj röviden a projektről (legalább 10 karakter).");
   }
-  if (phone.length > 40 || website.length > 200 || budget.length > 120) {
+  if (phone.length > 40 || website.length > 200) {
     return bad(res, 400, "Az egyik mező túl hosszú.");
+  }
+
+  let budget = "";
+  if (budgetRaw) {
+    const compact = budgetRaw.replace(/\s/g, "");
+    if (/[.,]/.test(compact)) {
+      return bad(
+        res,
+        400,
+        "A keret csak egész szám lehet, tizedesjegy nélkül."
+      );
+    }
+    const digits = compact.replace(/\D/g, "");
+    if (!digits || !/^\d+$/.test(digits) || digits.length > 15) {
+      return bad(
+        res,
+        400,
+        "A keret csak egész szám lehet, tizedesjegy nélkül."
+      );
+    }
+    budget = digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   }
 
   if (!mailConfigured()) {
