@@ -14,15 +14,8 @@ export const DEFAULT_DESCRIPTION =
 export const DEFAULT_OG_IMAGE_PATH = "/og/default.png";
 export const LOGO_PATH = "/logo.png";
 
-export const SERVICE_PATHS = [
-  "/weboldal-keszites",
-  "/webshop-keszites",
-  "/egyedi-webfejlesztes",
-  "/weboldal-karbantartas",
-  "/seo-optimalizalas",
-  "/auto-seo",
-  "/arak",
-] as const;
+/** Legacy paths redirect to home anchors (next.config.js). */
+export const SERVICE_PATHS = [] as const;
 
 export function absoluteUrl(path = "/") {
   if (!path || path === "/") return SITE_URL;
