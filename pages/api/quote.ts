@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import nodemailer from "nodemailer";
+import { sendQuoteEmail } from "../../lib/quote-mail";
 
 type Body = {
   service?: string;
@@ -16,6 +16,13 @@ const DEFAULT_TO = "sancii5427@gmail.com";
 
 function bad(res: NextApiResponse, status: number, error: string) {
   return res.status(status).json({ ok: false, error });
+}
+
+function mailConfigured(): boolean {
+  return Boolean(
+    process.env.SMTP_PASS?.trim() ||
+      process.env.OUTREACH_SMTP_PASS?.trim()
+  );
 }
 
 export default async function handler(
@@ -57,9 +64,7 @@ export default async function handler(
     return bad(res, 400, "Az egyik mező túl hosszú.");
   }
 
-  const smtpPass = process.env.SMTP_PASS;
-  const smtpUser = process.env.SMTP_USER || process.env.SMTP_FROM;
-  if (!smtpPass || !smtpUser) {
+  if (!mailConfigured()) {
     console.error("[quote] SMTP not configured");
     return bad(
       res,
@@ -83,20 +88,8 @@ export default async function handler(
   if (budget) lines.push(`Keret: ${budget}`);
   lines.push("", "Kérés / részletek:", message);
 
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.rackhost.hu",
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "true",
-    auth: { user: smtpUser, pass: smtpPass },
-  });
-
-  const from =
-    process.env.SMTP_FROM ||
-    `AntiCode ajánlatkérés <${smtpUser}>`;
-
   try {
-    await transporter.sendMail({
-      from,
+    await sendQuoteEmail({
       to,
       replyTo: email,
       subject: `AntiCode — Ajánlatkérés — ${service}`,
